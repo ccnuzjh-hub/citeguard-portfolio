@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CiteGuard 学术引文核查作品集，展示真实评测、规则迭代和人工复核。">
+<title>CiteGuard｜学术引文核查作品集</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<nav aria-label="项目导航"><a class="brand" href="./">CiteGuard</a><a href="./demo/#workbench">打开案例工作台 ↗</a></nav>
+<main>
+<header>
+<p class="eyebrow">AI 产品设计与评测</p>
+<h1>论文原文真的支持<br>作者说的那句话吗？</h1>
+<p class="intro">CiteGuard 对照作者的陈述和被引论文的证据片段，圈出可疑引用，帮审稿人决定哪些地方需要进一步核查。</p>
+<a class="button" href="./demo/#workbench">试用人工复核工作台 <span aria-hidden="true">↗</span></a>
+</header>
+<section aria-labelledby="result">
+<h2 id="result">一条规则带来了什么变化</h2>
+<p>同一批 42 条开发样本，比较原始提示词与加入一条核查规则后的版本。</p>
+<div class="metrics">
+<article><h3>准确率</h3><strong>78.6% → 83.3%</strong><p>答对 33 → 35 条</p></article>
+<article><h3>错误引用漏放率</h3><strong>33.3% → 19.0%</strong><p>放过 7 → 4 条</p></article>
+<article><h3>预计复核队列</h3><strong>16 → 20 条</strong><p>多抓出 3 条真问题，多误报 1 条</p></article>
+</div>
+<p class="decision"><b>版本决策</b> 这轮允许最多增加 2 条复核。候选增加了 4 条，因此保留原版。复核队列按每条警报都交给人查看来估算，实际审稿用时有待测量。候选尚未进入独立确认集。</p>
+</section>
+<section aria-labelledby="process">
+<h2 id="process">我怎么找到这个改法</h2>
+<ol>
+<li><b>先让工具答题。</b> 接入 SciCiteVal，用题库的人工参考答案统计错例，按论文分组拆分数据。</li>
+<li><b>从整套改写改为一次加一条规则。</b> 最初的整套改写在两次复验中的收益不一致。我让模型从一批错例提议一条规则，再拿另外 42 道题检验。这次的规则是把一句话里的多个主张逐项对照原文。</li>
+<li><b>按同一门槛比较版本。</b> 查看准确率、漏放、误报和复核量，再决定候选能否采纳。为无效格式预留一次重试，记录 Token 用量。</li>
+</ol>
+<a href="./demo/#overview">查看整套提示词改写的两轮历史结果 ↗</a>
+</section>
+</main>
+<footer>基于 Claim Grounding 扩展 · 数据来自 <a href="https://huggingface.co/datasets/birdie0111/SciCiteVal">SciCiteVal</a>（CC BY 4.0） · <a href="https://aclanthology.org/2026.lrec-1.125/">数据集论文</a></footer>
+</body>
+</html>

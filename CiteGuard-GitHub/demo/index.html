@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CiteGuard · 引用评测与人工复核</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="CiteGuard 首页"><span class="brand-icon">”</span><span>CiteGuard<small>证据 · 判断 · 复核</small></span></a>
+    <div class="nav-label">项目工作区</div>
+    <nav aria-label="主导航">
+      <button class="nav-item active" data-view="overview" aria-pressed="true"><span>◫</span>评测总览</button>
+      <button class="nav-item" data-view="workbench" aria-pressed="false"><span>⌕</span>案例复核<span class="nav-count" id="unstable-nav">4</span></button>
+      <button class="nav-item" data-view="rubric" aria-pressed="false"><span>≡</span>判定规则</button>
+    </nav>
+    <div class="sidebar-status"><span class="status-dot"></span>原始 Prompt 为当前默认<small>R3 保留为未晋级候选</small></div>
+    <div class="sidebar-foot"><b>历史结果演示</b><p>仅使用已完成的真实评测记录。浏览和复核不调用模型 API。</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb"><a href="../">项目说明</a> <span>/</span> <b id="page-label">评测总览</b></div><div class="top-actions"><span class="offline-chip">● 历史结果演示</span><button class="button small" id="export-reviews">导出复核记录 <span id="review-count">0</span></button></div></header>
+    <section class="page" id="view-overview" aria-labelledby="overview-title"></section>
+    <section class="page" id="view-workbench" aria-labelledby="workbench-title" hidden>
+      <div class="page-heading"><div><div class="eyebrow">CASE REVIEW</div><h1 id="workbench-title">把判断放回证据里</h1><p>对照两轮真实输出，记录独立的人工结论。原始标签和评测分数保持原样。</p></div><span class="quiet-pill" id="review-progress"></span></div>
+      <div class="workspace"><aside class="case-panel"><label class="visually-hidden" for="case-search">搜索案例</label><input id="case-search" class="search-input" placeholder="搜索编号、陈述或错误类型" type="search"><label class="visually-hidden" for="case-filter">案例筛选</label><select id="case-filter"><option value="all">全部案例</option><option value="unstable">两轮判断不一致</option><option value="candidate_error">R3 第二轮失误</option><option value="reviewed">已人工记录</option></select><div id="case-list" class="case-list"></div></aside><div id="case-detail" class="case-detail"></div></div>
+    </section>
+    <section class="page" id="view-rubric" aria-labelledby="rubric-title" hidden></section>
+    <footer class="page-footer">基于 Claim Grounding 扩展 · SciCiteVal 提供给定引用与证据的评测样本 · 不代表整篇论文核查效果</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

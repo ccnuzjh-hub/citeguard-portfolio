@@ -1,0 +1,24 @@
+:root{font-family:system-ui,-apple-system,sans-serif;background:#f5f7f3;color:#20372d;line-height:1.7}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#216348}
+nav,main,footer{width:min(100% - 40px,960px);margin:auto}
+nav{display:flex;justify-content:space-between;gap:12px;padding:19px 0;border-bottom:1px solid #dbe4d9}
+.brand{font-weight:800;color:#20372d;text-decoration:none}
+header{padding:64px 0 52px}
+.eyebrow{font-size:.9rem;color:#436c54;font-weight:650}
+h1,h2,h3,p{margin:0 0 .6em}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.18;letter-spacing:-.045em}
+.intro{max-width:38rem}
+.button{display:inline-block;background:#18543e;color:white;border-radius:8px;padding:11px 16px;text-decoration:none;margin-top:12px}
+section{padding:26px 0;border-top:1px solid #dbe4d9}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px;margin:20px 0}
+article,.decision{border:1px solid #dbe4d9;border-radius:10px;padding:16px;background:#fff}
+article strong{font-size:clamp(1.1rem,4vw,1.5rem)}
+h3,footer{font-size:.9rem}
+article p{margin:5px 0 0}
+.decision{background:#edf4e6}
+ol{padding-left:1.4em}
+li{margin-bottom:9px}
+footer{padding:20px 0 36px;border-top:1px solid #dbe4d9}
+a:focus-visible{outline:3px solid #789d5e;outline-offset:4px}
