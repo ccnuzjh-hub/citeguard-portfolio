@@ -1,0 +1,13 @@
+header{padding:48px 0 24px}
+h1{font-size:clamp(2rem,6vw,3.25rem)}
+form{margin-bottom:24px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:block;font-weight:700;margin-bottom:6px}
+textarea{display:block;width:100%;min-height:180px;padding:12px;border:1px solid #9cad9f;border-radius:8px;resize:vertical;background:white;color:inherit;font:inherit}
+textarea:focus-visible,button:focus-visible{outline:3px solid #789d5e;outline-offset:3px}
+.note{color:#486052;font-size:.9rem;margin:8px 0 0}
+button{border:0;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+#result{border:1px solid #dbe4d9;border-left:4px solid #49765a;border-radius:8px;padding:16px;background:white;margin-bottom:24px;overflow-wrap:anywhere}
+#result[data-kind="warning"]{border-left-color:#a96528}
+@media(max-width:640px){.inputs{grid-template-columns:1fr;gap:12px}textarea{min-height:135px}header{padding-top:32px}}
