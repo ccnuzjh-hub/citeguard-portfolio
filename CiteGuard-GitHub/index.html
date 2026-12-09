@@ -3,40 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CiteGuard 学术引文核查作品集，展示真实评测、规则迭代和人工复核。">
-<title>CiteGuard｜学术引文核查作品集</title>
+<meta name="description" content="CiteGuard 学术引文核查项目，展示产品体验、评测方法与版本决策。">
+<title>CiteGuard｜学术引文核查</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<nav aria-label="项目导航"><a class="brand" href="./">CiteGuard</a><a href="./demo/#workbench">打开案例工作台 ↗</a></nav>
+<nav aria-label="页面导航">
+<a class="brand" href="./" aria-current="page">CiteGuard</a>
+<div class="nav-links"><a href="#case-study">项目案例</a><a href="./rules/">判定规则</a><a class="nav-action" href="./live/">体验核查 ↗</a></div>
+</nav>
 <main>
-<header>
-<p class="eyebrow">AI 产品设计与评测</p>
-<h1>论文原文真的支持<br>作者说的那句话吗？</h1>
-<p class="intro">CiteGuard 对照作者的陈述和被引论文的证据片段，圈出可疑引用，帮审稿人决定哪些地方需要进一步核查。</p>
-<a class="button" href="./live/">预览引文核查</a>
-<a class="secondary-link" href="./demo/#workbench">查看历史案例工作台 ↗</a>
-</header>
-<section aria-labelledby="result">
-<h2 id="result">一条规则带来了什么变化</h2>
-<p>同一批 42 条开发样本，比较原始提示词与加入一条核查规则后的版本。</p>
-<div class="metrics">
-<article><h3>准确率</h3><strong>78.6% → 83.3%</strong><p>答对 33 → 35 条</p></article>
-<article><h3>错误引用漏放率</h3><strong>33.3% → 19.0%</strong><p>放过 7 → 4 条</p></article>
-<article><h3>预计复核队列</h3><strong>16 → 20 条</strong><p>多抓出 3 条真问题，多误报 1 条</p></article>
+<header class="hero">
+<div>
+<p class="eyebrow">独立 AI 产品项目</p>
+<h1>这段原文，<br>撑得住你的论点吗？</h1>
+<p class="intro">CiteGuard 帮论文作者和科研人员逐条核查引用。粘贴文中的陈述和被引论文片段，就能看到原文能否支持这句话，以及理由。</p>
+<div class="actions"><a class="button" href="./live/">体验引文核查 <span aria-hidden="true">↗</span></a><a href="#case-study">阅读项目案例 ↓</a></div>
+<p class="role"><strong>我的工作</strong>　定义产品场景、设计评测指标与版本门槛、迭代核查规则并实现可操作原型。</p>
 </div>
-<p class="decision"><b>版本决策</b> 这轮允许最多增加 2 条复核。候选增加了 4 条，因此保留原版。复核队列按每条警报都交给人查看来估算，实际审稿用时有待测量。候选尚未进入独立确认集。</p>
+<figure class="example-card">
+<figcaption>一次核查示例</figcaption>
+<dl>
+<dt>论文中的陈述</dt><dd>干预八周后，参与者收缩压平均下降 <mark>15 mmHg</mark>。</dd>
+<dt>被引论文片段</dt><dd>八周后，干预组收缩压较基线平均下降 <mark>8 mmHg</mark>。</dd>
+</dl>
+<div class="example-result"><strong>原文不足以支持这项陈述</strong><p>原文报告的是下降 8 mmHg，陈述把降幅写成了 15 mmHg。</p></div>
+</figure>
+</header>
+
+<section id="case-study" class="case-section" aria-labelledby="case-title">
+<p class="eyebrow">项目案例</p>
+<h2 id="case-title">我怎么让工具少漏掉引用问题</h2>
+<p class="section-intro">一条引文可能指向真实的论文，但作者转述的数字、范围或结论仍可能超出原文。我想让 CiteGuard 多找出这类问题，同时控制作者要回头检查多少条引用。</p>
+<div class="decision-flow">
+<article><h3>先用人工答案找出错题</h3><p>题库里的每道题都有一句论文陈述、一段被引原文，以及人工判断的参考答案。我让工具用原始规则答题，再对照答案，找出它漏掉的问题和误报的引用。</p></article>
+<article><h3>把一次改动缩小到一条规则</h3><p>起初，我让 AI 看错题后重写整套判断说明。第一轮分数提高，重测时优势消失。后来我让 AI 从一批错题里找共性，每轮只提议一条检查方法。</p></article>
+<article><h3>用同一批题比较两个版本</h3><p>这次的新规则是把一句话里的多个事实拆开，逐项对照原文。我让原版和加了这条规则的版本各做一遍同样的 42 道题，再比较它们发现了多少真问题、产生了多少误报。</p></article>
+</div>
 </section>
-<section aria-labelledby="process">
-<h2 id="process">我怎么找到这个改法</h2>
-<ol>
-<li><b>先让工具答题。</b> 接入 SciCiteVal，用题库的人工参考答案统计错例，按论文分组拆分数据。</li>
-<li><b>从整套改写改为一次加一条规则。</b> 最初的整套改写在两次复验中的收益不一致。我让模型从一批错例提议一条规则，再拿另外 42 道题检验。这次的规则是把一句话里的多个主张逐项对照原文。</li>
-<li><b>按同一门槛比较版本。</b> 查看准确率、漏放、误报和复核量，再决定候选能否采纳。为无效格式预留一次重试，记录 Token 用量。</li>
-</ol>
-<a href="./demo/#overview">查看整套提示词改写的两轮历史结果 ↗</a>
+
+<section id="results" class="results-section" aria-labelledby="results-title">
+<div class="section-heading">
+<div><p class="eyebrow">实验结果</p><h2 id="results-title">多发现 3 条真问题，也多误报 1 条</h2></div>
+</div>
+<p class="section-intro">测试的 42 条引用，按人工答案分为 21 条正确引用、21 条有问题的引用。原版标记了 16 条可疑引用，其中 14 条确实有问题。加入规则后标记了 20 条，其中 17 条确实有问题。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">指标</th><th scope="col">原版</th><th scope="col">加入一条规则</th></tr></thead>
+<tbody>
+<tr><th scope="row">准确率</th><td>78.6% <small>33/42</small></td><td><strong>83.3%</strong> <small>35/42</small></td></tr>
+<tr><th scope="row">错误引用漏放率</th><td>33.3% <small>7/21</small></td><td><strong>19.0%</strong> <small>4/21</small></td></tr>
+<tr><th scope="row">正确引用误报率</th><td>9.5% <small>2/21</small></td><td><strong>14.3%</strong> <small>3/21</small></td></tr>
+<tr><th scope="row">预计人工复核队列</th><td>16 条</td><td><strong>20 条</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="takeaway">
+<div><h3>这轮先保留原始规则</h3><p>想象一位作者用工具检查一篇新论文。手头没有人工答案时，他需要自己打开原文，核对每条被标记的引用。按这次实验估算，待核对的条目会从 16 条变成 20 条。我在实验前设定最多增加 2 条，这次增加了 4 条，所以工具暂时沿用原始规则。</p></div>
+<div><h3>换一批论文再做决定</h3><p>我会用此前没参与优化的论文再比较一次，看新规则还能不能多抓到真问题。再让人逐条核对并计时，用实际花费的时间判断额外工作量是否值得。</p></div>
+</div>
+<details>
+<summary>查看实验口径与开源归属</summary>
+<p>42 条开发样本来自 9 个论文组，每条样本由同一模型分别使用两套判断说明作答。人工复核量按工具标记的条目数估算。另有 22 条按论文分组留出的确认样本，尚未用于评估这条规则。</p>
+<p>基于开源项目 Claim Grounding 扩展，评测使用 <a href="https://huggingface.co/datasets/birdie0111/SciCiteVal">SciCiteVal</a>。<a href="./THIRD_PARTY_NOTICES.md">第三方归属</a></p>
+</details>
 </section>
 </main>
-<footer>基于 Claim Grounding 扩展 · 数据来自 <a href="https://huggingface.co/datasets/birdie0111/SciCiteVal">SciCiteVal</a>（CC BY 4.0） · <a href="https://aclanthology.org/2026.lrec-1.125/">数据集论文</a></footer>
+<footer><span>CiteGuard · 学术引文核查</span><a href="./live/">体验核查 ↗</a></footer>
 </body>
 </html>

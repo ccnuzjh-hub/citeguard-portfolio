@@ -3,32 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>核查我的引用｜CiteGuard</title>
+<title>体验引文核查｜CiteGuard</title>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
 </head>
 <body>
-<nav aria-label="项目导航"><a class="brand" href="../">CiteGuard</a><a href="../demo/#workbench">查看历史案例</a></nav>
+<nav aria-label="页面导航"><a class="brand" href="../">CiteGuard</a><div class="nav-links"><a href="../#case-study">项目案例</a><a href="../rules/">判定规则</a></div></nav>
 <main>
 <header>
-<h1>核查我的引用</h1>
-<p class="intro">这里可以预览引文核查界面。实时核查服务上线后，你可以粘贴两段文字获取判断和理由。</p>
+<h1>核查论文引用</h1>
+<p class="intro">粘贴你在论文里写的陈述和被引论文的原文片段。</p>
 </header>
-<div aria-labelledby="preview-note">
+<form id="check" aria-describedby="input-note">
+<div class="form-actions"><button id="example" type="button" class="quiet">试用示例</button><button id="clear" type="reset" class="quiet">清空</button></div>
 <div class="inputs">
-<div>
-<label for="claim">作者的陈述</label>
-<textarea id="claim" rows="8" readonly maxlength="1500" placeholder="例如，干预使患者的血压降低了 15 mmHg。" required></textarea>
+<div><label for="claim">你在论文中写的陈述</label><textarea id="claim" rows="8" maxlength="1500" placeholder="粘贴你想核查的那句话" required></textarea></div>
+<div><label for="passage">被引论文的原文片段</label><textarea id="passage" rows="8" maxlength="8000" placeholder="粘贴用来支撑这句话的原文" required></textarea></div>
 </div>
-<div>
-<label for="passage">被引论文的原文片段</label>
-<textarea id="passage" rows="8" readonly maxlength="8000" placeholder="粘贴你要用来支撑这句话的论文原文。" required></textarea>
-</div>
-</div>
-<p id="preview-note" class="note">实时核查尚未上线。你可以先在历史案例工作台体验复核操作。</p>
-<a class="button" href="../demo/#workbench">打开案例工作台</a>
+<p id="input-note" class="note">陈述最多 1,500 字，原文最多 8,000 字。提交内容会发送给模型服务，请使用可公开的文字。</p>
+<button class="button" type="submit">立即核查</button>
+</form>
+<div id="status" role="status" aria-live="polite">
+<section id="result" aria-labelledby="verdict" hidden><h2 id="verdict"></h2><p id="reason"></p></section>
 </div>
 </main>
-<footer><a href="../">作品集首页</a></footer>
+<footer><a href="../">返回项目首页</a><a href="../rules/">了解判定规则</a></footer>
 </body>
 </html>
